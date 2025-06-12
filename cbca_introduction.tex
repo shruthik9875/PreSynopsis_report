@@ -1,0 +1,88 @@
+%\section{Introduction} \label{sec:intro}
+
+%\blfootnote{New Paper, Not an Extension of a Conference Paper.}
+
+Modern general purpose processor cores perform a plethora of speculations to
+increase the efficiency of single-thread execution. State-of-the-art branch
+predictors achieve high prediction accuracies enabling the front-end of the
+core to provide the back-end with a near-continuous flow of instructions to
+execute. This high control flow predictability in modern workloads is further
+exploited in loop buffers that store decoded instructions or micro-ops in the
+order that they are predicted to most likely execute. This further increases
+the efficiency as the large energy costs associated with instruction decode are
+now saved. Similarly, the result produced by an instruction is also often
+highly predictable.  Value predictors are designed to identify such predictable
+instructions and make their predicted result values available in the front-end
+of the core itself. This early availability of instruction results increases
+the instruction level parallelism, thereby allowing the back-end to achieve a
+much higher throughput.
+
+\begin{figure}
+	\begin{center}
+		\includegraphics[width=0.85\textwidth]{figs/cbca_motivation_plot.pdf}
+	\vspace{-0.4cm}
+		\caption{Performance improvement seen when inconsequential instructions are skipped in the back-end}
+		\label{fig:motivation}
+	\end{center}
+	\vspace{-1cm}
+\end{figure}
+
+In an ideal scenario where all predictions made are accurate, the predicted
+instructions need not be executed by the back-end. For example, a conditional
+branch whose direction is accurately predicted in the front-end need not be
+executed in the back-end, since the direction to be taken has already been
+resolved, and instructions along this control path have already started filling
+the pipeline. This line of reasoning can be extended to all those instructions
+whose results are consumed, directly or indirectly, solely by such predictable
+instructions. These instructions need not be executed by the back-end either.
+If we altogether skipped the execution of these predicted instructions, as well
+as the instructions leading upto them, in the back-end, then this would free up
+a large amount of resources (instruction window entries, issue width slots,
+functional units) for other instructions to make use of, thereby increasing
+execution efficiency.  Figure~\ref{fig:motivation} shows that an average
+performance improvement of $8.8\%$ (maximum of $84\%$), can be achieved when
+the SPEC CPU2017 (SPEC2017) suite is run on an Intel Tigerlake processor with a
+perfect branch predictor unit, allowing all control instructions and
+instructions leading solely up to them to be disregarded for back-end
+execution.
+
+However, in a realistic scenario, predictions are sometimes incorrect.
+Therefore, the predicted instructions must be executed in the back-end to
+enable the core to detect a misprediction and recover from it.  However, we
+would still like to tap into the efficiency gain realizable through the freeing
+up of back-end resources. We propose to do this by augmenting the back-end with
+a simple, energy-efficient execution cluster called the ``{\em Inconsequential
+pipe}'' (I-Pipe). All instructions whose outcome is predicted with a high level
+of confidence, as well as those instructions that solely lead up to the
+predictable ones, are termed as ``{\em inconsequential}'' instructions, and
+these will be steered to the I-Pipe for execution. All non-inconsequential
+instructions, or alternatively consequential instructions, will be steered to
+the primary execution cluster(s). This splitting of the dynamic instruction
+stream allows the consequential instructions to have dedicated access to the
+primary back-end resources as desired.
+
+This splitting of the instruction stream on the basis of inconsequentiality has
+other elegant properties that can be exploited as well. In all cases where the
+prediction is accurate, by definition, the results of the inconsequential
+instructions are not required by any of the consequential instructions. This is
+exploited in our design by having a highly simplistic inter-cluster
+communication channel from the I-Pipe to the primary cluster(s). Our
+characterization studies also show that
+the inconsequential instructions are largely delay tolerant -- they can be
+delayed significantly without there being any effect on the overall runtime of
+the application. This is exploited in our design by again having a simplistic
+communication channel from the primary cluster(s) to the I-Pipe. Thus, the
+issue of inter-cluster communication, that has traditionally been a tricky
+issue in multi-cluster designs, is elegantly solved in our proposed
+architecture of consequentiality-based clustering. The high delay tolerance of
+inconsequential instructions also allows us to have a simple, energy-efficient
+I-Pipe without affecting the overall performance of the core.
+
+We restrict ourselves in this work to only those inconsequential instructions
+that arise out of highly predictable control flow instructions, though the idea
+is applicable to other types of speculation as well. We demonstrate that the
+Consequentiality-based Clustered Architecture ({\tt CbCA}) achieves a
+performance improvement of $5.2\%$ in the SPEC CPU2017 suite ($10.5\%$ in the
+GAPBS suite), area reduction of $49.2\%$ in the reservation stations, register
+files, and result buses, and corresponding power reduction of $21.8\%$
+($16.9\%$ in the GAPBS suite).

@@ -1,4 +1,69 @@
 \chapter{Introduction}
+Modern general purpose processors are complex machines.  They are capable of
+executing multiple instructions simultaneously, and further improve performance
+by not adhering to program order.  Various policies govern the functioning of
+the processor such as the steering logic to determine which execution cluster
+an instruction must go to, line replacement policies in the caches, request
+queue management policies at the memory controllers, to name a few. Various
+predictor structures such as the branch predictor and cacheline prefetchers
+also operate to improve performance by leveraging the fact that most modern
+applications exhibit highly repetitive behavior within an application phase.
 
-Cite using bibtex format example \cite{moore} or \cite{moore,amdahl}.\\
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\textwidth]{figs/intro_criticality.pdf}
+	\caption{A simple example illustrating instructions having varying criticality \label{fig:intro_criticality}}
+	\vspace{-1cm}
+\end{figure}
 
+All these complexities in the modern processor, coupled with the very nature of
+applications that run on them, lead to the fact that not all dynamic
+instructions are equally important when it comes to determining the overall
+performance of the application's execution on the processor. Let us intuitively
+motivate this idea by considering the simple code snippet in
+Figure~\ref{fig:intro_criticality}(a) ({\tt r1} is the destination register in
+{\tt i0}), and the corresponding schedule of execution in
+Figure~\ref{fig:intro_criticality}(b).  Intuitively, one may discern that
+instruction $i1$ plays a large role in determining the overall performance.
+Accelerating it somehow can help us achieve a shorter runtime. For example, a
+processor architect may choose to implement a Value Predictor that aims to
+guess the result of dynamic instructions with {\tt PC}$=0x04$, such that
+dynamic instructions with {\tt PC}$=0x0c$ and subsequent instructions may begin
+execution sooner. Importantly, the Value Predictor may focus only on {\tt
+PC}$=0x04$, and not the other three static instructions, because the reward
+from predicting the latter's result values is not very high. Thus, the
+predictor can function in a focused manner and suffer less from noise.
+
+A processor architect targetting energy-efficient devices may choose a
+different approach. For example, since instances of {\tt PC}$=0x08$ are not very
+important in terms of overall performance, such instructions may be steered to
+execute on a low-power, less performant, functional unit. The overall
+performance remains unchanged, but the overall energy consumption is reduced.
+
+Studies show that a large number of the dynamic instructions in modern
+workloads are not very ``{\em critical}'', that is, they are not very important
+when it comes to determining the overall
+performance~\cite{fields2002slack,catch,cash}.  This has motivated researchers
+to propose methods to improve a processor's efficiency by defining policies and
+optimizations that are guided by the notion of instruction criticality.  We
+survey such proposals in Chapter~\ref{sec:study}. We also survey different
+instruction criticality models, and compare them on the basis of their
+effectiveness to guide a cache bypass policy. We study our findings and use our
+learning to devise a methodology to synthesize criticality models.
+
+We employ instruction criticality in the design of a hybrid level 1 cache made
+up of conventional Static Random Access Memory (SRAM) and the promising new
+technology of Spin Torque Transfer RAM (STTRAM). We present our design in
+Chapter~\ref{sec:cash}, and demonstrate a $6.1\%$ increase in performance.
+
+We propose the idea of instruction consequentiality in Chapter~\ref{sec:cbca}.
+Inconsequential instructions are non-critical instructions with the property
+that the result of their execution has no effect on the microarchitectural
+state. As an example, a correctly predicted branch is an inconsequential
+instruction -- executing it in the pipeline serves no purpose other than to
+check if the branch predictor predicted correctly.  Such inconsequential
+instructions are non-critical as their early execution does not reduce the
+overall runtime of the workload.  We employ this idea of consequentiality to
+design an efficient multi-clustered architecture, that occupies less area
+($42\%$ reduction in the execution clusters) and consumes less power ($18.5\%$)
+than a single-cluster architecture that is similarly provision.

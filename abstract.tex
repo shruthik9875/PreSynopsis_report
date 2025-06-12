@@ -1,4 +1,18 @@
 \begin{abstract}
-Abstract content goes here.
+
+In modern high performance general purpose processors, not all instructions are
+	equally important when it comes to determining the performance.
+	Accelerating some instructions can significantly reduce the overall
+	runtime, while accelerating other instructions have no effect on the
+	overall runtime whatsoever. We survey the various models of instruction
+	criticality and their employment to guide microarchitectural policies.
+	We propose a structured methodology to synthesize criticality models of
+	a certain class named {\em slack}, which we found to be the most
+	effective model class. We next propose the architecture of a hybrid
+	Static Random Access Memory (SRAM) and Spin Transfer Torque RAM
+	(STTRAM) level 1 private cache. Instruction criticality is used to
+	guide the cacheline placement policy. We lastly propose the
+	architecture of a multi-cluster pipeline whose steering policy is
+	guided by instruction criticality.
 
 \end{abstract}

@@ -1,0 +1,28 @@
+\chapter{Conclusion}
+\label{sec:conclusion}
+
+In this thesis, we have motivated how the efficacy of modern processors can be
+improved by employing the notion of instruction criticality to guide
+microarchitectural policies. We have seen how the choice of criticality model
+plays an important role in determining the effectivenes of the policy.  We
+demonstrated how policies can be compared by first deriving an apt comparison
+metric. We have seen how the {\em slack} class of models outperform the rest,
+and we discussed the structured methodology to synthesize models from this
+class. We then designed and demonstrated a hybrid SRAM/ STTRAM based L1 cache
+that employed instruction criticality to determine in which partition a
+cacheline must be placed. The criticality based approach helped us reap the
+benefits from the larger density of STTRAM based caches, while circumventing
+the associated latency issues. We then designed and demonstrated a
+multi-cluster pipeline that employed consequentiality to guide the instruction
+steering policy. The consequentiality based approach helped us reap the
+benefits of lower area and power requirements of multi-cluster pipelines, while
+circumventing the latency and other issues associated with intra-cluster
+forwarding.
+
+Given our findings that a large number of instructions are non-critical to
+performance, we believe that much work can be done in both respects: (i)
+identify ways to leverage the heterogeniety in the criticality of instructions
+to improve the efficacy of execution, and (ii) identify ways to economically
+and accurately compute criticality estimates during runtime. We believe that
+our thesis will be a holistic yet highly accessible starting platform to a
+researcher wishing to explore this exciting area.
