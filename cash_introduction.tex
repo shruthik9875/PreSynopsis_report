@@ -29,11 +29,19 @@ orthogonal approach is to employ a reduced retention STTRAM caches which require
 complex refresh mechanisms, but provide for lower access latency and
 energy~\cite{relaxing_nonvolatility}.
 
+\begin{figure}[h!]
+\centering{
+  \includegraphics[width=0.6\columnwidth]{figs/cash_overview.pdf}
+	\caption{Design of the proposed Criticality-Aware Split Hybrid Cache (CASH) at the L1 level}
+  \label{fig:cash_overview}
+}
+\end{figure}
+
 In this work, we propose a novel hybrid cache, called Criticality Aware Split
 Hybrid cache (CASH), that makes it amenable for use at the L1 level. Our
 proposed hybrid cache consists of two partitions: (i) $P_0$ - partition
 implemented using SRAM array, and (ii) $P_1$ - partition implemented using
-STTRAM array. The $P_0$ partition will hold only those cache lines that are
+STTRAM array (see Figure~\ref{fig:cash_overview}). The $P_0$ partition will hold only those cache lines that are
 likely to be accessed by critical \texttt{load} instructions -- delaying these
 \texttt{load} instructions will increase the execution time of the application,
 and the $P_1$ partition will hold cache lines that are likely to be accessed by
@@ -52,8 +60,15 @@ similar capacity as a traditional SRAM-only cache in a lesser area. Therefore,
 our hybrid L1 cache offers a higher cache capacity while occupying a similar
 area.
 
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/hybrid_IPC.pdf}
+\caption{Performance evaluation of the proposed split hybrid L1 cache}
+\label{fig:hybrid_IPC}
+\end{figure}
+
 Through extensive experimentation on the CPU2017 benchmarks, we show that our
-proposed hybrid L1 cache offers an average performance improvement of $6.1 \%$
+proposed hybrid L1 cache offers an average performance improvement of $6.1 \%$ (see Figure~\ref{fig:hybrid_IPC})
 with a modest increase in energy consumption of $1.7 \%$ as compared to an
 SRAM-only cache occupying a similar area, thereby achieving the abstraction of a
 fast (for critical \texttt{load}s) yet large (for delay-tolerant \texttt{load}s)

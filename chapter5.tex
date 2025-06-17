@@ -21,11 +21,20 @@ circumventing the latency and other issues associated with inter-cluster
 forwarding.
 
 Given our findings that a large number of instructions are non-critical to
-performance, we believe that much work can be done in the following respects:
-(i) identify ways to leverage the heterogeniety in the criticality of
-instructions to improve the efficacy of execution, (ii) identify ways to
-economically and accurately compute criticality estimates during runtime, and
-(iii) explore the concept of criticality in other processor models like
-Graphics Processing Units (GPUs) and other programmable accelerators. We
-believe that this thesis will be a holistic yet highly accessible starting
-platform for a researcher wishing to explore this area.
+performance, we believe that much work can be done in the following respects.
+Firstly, in the identification of ways to leverage the heterogeniety in the
+criticality of instructions to improve the efficacy of execution. Modern
+processors are complex, and are governed by numerous policies. These policies
+are immediate candidates for a criticality-oriented revisit. As a more
+far-sighted goal, the design of the entire architecture may be revisited,
+keeping instruction criticality in mind. For example, our multi-clustered
+pipeline proposal changed the architecture more fundamentally. Secondly, the
+accuracy of criticality estimation at runtime can be improved, and the cost of
+estimation can be reduced. For example, an accurate implementation of the
+Fields Model may not always be necessary, and a context-specific approximation
+may be more economical, and possibly even more accurate. Thirdly, the concept
+of criticality in other processor models like Graphics Processing Units (GPUs)
+and other programmable accelerators can be explored. These accelerators may be
+simpler, and it may be easier to develop accurate and economical criticality
+models for them. We believe that this thesis will be a holistic yet highly
+accessible starting platform for a researcher wishing to explore this area.

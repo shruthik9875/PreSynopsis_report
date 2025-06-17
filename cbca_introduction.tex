@@ -46,13 +46,20 @@ perfect branch predictor unit, allowing all control instructions and
 instructions leading solely up to them to be disregarded for back-end
 execution.
 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/tight_microarch_overview_v3.pdf}
+	\caption{Proposed architecture of Consequentiality-based Clustered Architecture ({\tt CbCA})}
+    \label{fig:cbca_arch}
+\end{figure}
+
 However, in a realistic scenario, predictions are sometimes incorrect.
 Therefore, the predicted instructions must be executed in the back-end to
 enable the core to detect a misprediction and recover from it.  However, we
 would still like to tap into the efficiency gain realizable through the freeing
 up of back-end resources. We propose to do this by augmenting the back-end with
 a simple, energy-efficient execution cluster called the ``{\em Inconsequential
-pipe}'' (I-Pipe). All instructions whose outcome is predicted with a high level
+pipe}'' (I-Pipe) (see Figure~\ref{fig:cbca_arch}). All instructions whose outcome is predicted with a high level
 of confidence, as well as those instructions that solely lead up to the
 predictable ones, are termed as ``{\em inconsequential}'' instructions, and
 these will be steered to the I-Pipe for execution. All non-inconsequential
@@ -78,6 +85,13 @@ architecture of consequentiality-based clustering. The high delay tolerance of
 inconsequential instructions also allows us to have a simple, energy-efficient
 I-Pipe without affecting the overall performance of the core.
 
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/bestED2P.pdf}
+\caption{Performance and power studies of the CbCA design with the best $ED^2$ product}
+\label{fig:bestED2P}
+\end{figure}
+
 We restrict ourselves in this work to only those inconsequential instructions
 that arise out of highly predictable control flow instructions, though the idea
 is applicable to other types of speculation as well. We demonstrate that the
@@ -85,4 +99,4 @@ Consequentiality-based Clustered Architecture ({\tt CbCA}) achieves a
 performance improvement of $5.2\%$ in the SPEC CPU2017 suite ($10.5\%$ in the
 GAPBS suite), area reduction of $49.2\%$ in the reservation stations, register
 files, and result buses, and corresponding power reduction of $21.8\%$
-($16.9\%$ in the GAPBS suite).
+	($16.9\%$ in the GAPBS suite) (see Figure~\ref{fig:bestED2P}).
