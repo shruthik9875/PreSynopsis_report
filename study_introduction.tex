@@ -15,18 +15,18 @@ various approaches put forth.
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.7\textwidth]{figs/plot_prior_models.pdf}
-	\caption{Efficacy of the popular criticality models in the Cache Bypass Experiment \label{fig:plot_prior_models}}
+	\caption{Efficacy of the popular criticality models in the Cache Hit Conversion experiment \label{fig:plot_prior_models}}
 \end{figure}
 
 We experimentally compare the various popular instruction criticality models by
-employing them to guide a Cache Bypass policy.  Through this, we bring out the
-relative efficacies of the different models (with respect to this Cache Bypass
-application), as well as demonstrate how criticality models can be
-experimentally validated and compared. Through this, we present a methodology
-that processor architects may employ to find the model best suited to guide the
-given architectural policy. We observe that one class of criticality models,
-which are based on the concept of {\em slack}, far outperform the other models
-(see Figure~\ref{fig:plot_prior_models}).
+employing them to guide a Cache Hit Conversion experiment.  Through this, we
+bring out the relative efficacies of the different models (with respect to this
+Cache Hit Conversion application), as well as demonstrate how criticality
+models can be experimentally validated and compared. Through this, we present a
+methodology that processor architects may employ to find the model best suited
+to guide the given architectural policy. We observe that one class of
+criticality models, which are based on the concept of {\em slack}, far
+outperform the other models (see Figure~\ref{fig:plot_prior_models}).
 
 \begin{figure}[h!]
 	\centering
@@ -38,7 +38,8 @@ We delve deeper into the {\em slack} class of models, and present a structured,
 facet-based methodology to explore the design space of slack-based models, as
 well as to synthesize such models (see Figure~\ref{fig:proposed_facets}). We
 evaluate the various slack-based models synthesized using our facet-oriented
-approach, on the basis of the same Cache Bypass Experiment Through this, we
-present a methodology that a processor architect may employ to find out which
-facets are more important than others, and to choose the best alternative under
-each facet while adhering to design constraints such as implementation cost.
+approach, on the basis of the same Cache Hit Conversion experiment. Through
+this, we present a methodology that a processor architect may employ to find
+out which facets are more important than others, and to choose the best
+alternative under each facet while adhering to design constraints such as
+implementation cost.

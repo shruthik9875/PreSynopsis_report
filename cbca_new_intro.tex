@@ -59,7 +59,7 @@ we had an oracle (perfect) predictor.
 \end{figure}
 
 Figure~\ref{fig:cbca_motivation} shows the performance improvement achieved in the
-SPEC CPU2017 (SPEC2017) suite on an Intel Tigerlake processor with a perfect
+SPEC CPU2017 suite on an Intel Tigerlake processor with a perfect
 branch predictor unit, which allows inconsequential instructions to be skipped
 in the back-end. We observe an average performance improvement of $8.8\%$
 (maximum of $84\%$). Although it is not shown in the figure, skipping these
@@ -80,7 +80,7 @@ In this work, we propose to augment a single cluster architecture with a
 secondary pipe, called {\em I-Pipe}, that is dedicated to the execution of
 ``inconsequential'' instructions (see Figure~\ref{fig:cbca_arch}). This execution serves the purpose of
 verifying predictions made earlier and signals that the results of speculative
-executions so far can be committed. Given that the accuracy of predictions is
+executions so far can be committed. Given that predictions are
 mostly accurate and that speculative executions do not have to wait for results
 produced by inconsequential instructions, the latter's execution on the
 secondary pipe are mostly delay tolerant (not on the critical path of the
